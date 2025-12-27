@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоСвет и Точка - Главная</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="main-header">
+        <div class="header-container">
+            <!-- Левый блок - логотип -->
+            <a href="/" class="logo">
+                <img src="images/logo.png" alt="Логотип АвтоСвет и Точка" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-name">АвтоСвет и Точка</span>
+                </div>
+            </a>
+            
+            <!-- Центральный блок - навигация -->
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="catalog.html" class="nav-link">Каталог</a></li>
+                    <li class="nav-item"><a href="#wholesale" class="nav-link">Оптовикам</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link active">О компании</a></li>
+                    <li class="nav-item"><a href="#contacts" class="nav-link">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Правый блок - действия -->
+            <div class="header-actions">
+                <!-- Поиск -->
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Поиск товаров...">
+                </div>
+                
+                <!-- Корзина -->
+                <a href="cart.html" class="cart-btn">
+                    <img src="images/icons/cart.svg" alt="Корзина" class="cart-custom-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+                
+                <!-- Меню для мобильных -->
+                <button class="menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="main-container">
+        
+        <!-- ЛЕВЫЙ САЙДБАР -->
+<div class="sidebar">
+    <!-- Светотехника -->
+    <div class="sidebar-item" data-category-id="1">
+        <div class="category-content">
+            <span class="category-text category-svetotehnika">Светотехника</span>
+            <div class="category-icon icon-svetotehnika">
+                <img src="images/icons/svetotehnika.svg" alt="Светотехника" class="custom-icon">
+            </div>
+        </div>
+        <div class="chevron-right"></div>
+    </div>
+    
+    <!-- Аксессуары для салона -->
+    <div class="sidebar-item" data-category-id="2">
+        <div class="category-content">
+            <span class="category-text category-aksessuary">Аксессуары для салона</span>
+            <div class="category-icon icon-aksessuary">
+                <img src="images/icons/aksessuary.svg" alt="Аксессуары для салона" class="custom-icon">
+            </div>
+        </div>
+        <div class="chevron-right"></div>
+    </div>
+    
+    <!-- Колёсная группа -->
+    <div class="sidebar-item" data-category-id="3">
+        <div class="category-content">
+            <span class="category-text category-kolesa">Колёсная группа</span>
+            <div class="category-icon icon-kolesa">
+                <img src="images/icons/kolesa.svg" alt="Колёсная группа" class="custom-icon">
+            </div>
+        </div>
+        <div class="chevron-right"></div>
+    </div>
+    
+    <!-- Безопасность и защита -->
+    <div class="sidebar-item" data-category-id="4">
+        <div class="category-content">
+            <span class="category-text category-bezopasnost">Безопасность и защита</span>
+            <div class="category-icon icon-bezopasnost">
+                <img src="images/icons/bezopasnost.svg" alt="Безопасность и защита" class="custom-icon">
+            </div>
+        </div>
+        <div class="chevron-right"></div>
+    </div>
+    
+    <!-- Ароматизаторы в салон -->
+    <div class="sidebar-item" data-category-id="5">
+        <div class="category-content">
+            <span class="category-text category-aromatizatory">Ароматизаторы в салон</span>
+            <div class="category-icon icon-aromatizatory">
+                <img src="images/icons/aromatizatory.svg" alt="Ароматизаторы в салон" class="custom-icon">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Сувенирная и мелкая продукция -->
+    <div class="sidebar-item" data-category-id="6">
+        <div class="category-content">
+            <span class="category-text category-suveniry">Сувенирная и мелкая продукция</span>
+            <div class="category-icon icon-suveniry">
+                <img src="images/icons/suveniry.svg" alt="Сувенирная и мелкая продукция" class="custom-icon">
+            </div>
+        </div>
+        <div class="chevron-right"></div>
+    </div>
+    
+    <!-- Спецтовары для грузовиков / спецтехники -->
+    <div class="sidebar-item" data-category-id="7">
+        <div class="category-content">
+            <span class="category-text category-spectovary">Спецтовары для грузовиков / спецтехники</span>
+            <div class="category-icon icon-spectovary">
+                <img src="images/icons/spectovary.svg" alt="Спецтовары для грузовиков / спецтехники" class="custom-icon">
+            </div>
+        </div>
+        <div class="chevron-right"></div>
+    </div>
+</div>
+        <!-- ПРАВЫЙ КОНТЕНТ -->
+        <div class="main-content">
+            
+            <!-- HERO СЕКЦИЯ -->
+            <section class="hero-section">
+                <h1 class="hero-title">Автоаксессуары и светотехника для грузовиков и спецтехники</h1>
+                <p class="hero-subtitle">Большой ассортимент, низкие цены, наличие на складе, быстрая отгрузка.</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="window.location.href='catalog.html'">
+                        <span class="btn-primary-text">Каталог продукции</span>
+                    </button>
+                    <button class="btn-secondary" onclick="scrollToSection('#contacts')">
+                        <span class="btn-secondary-text">Получить консультацию</span>
+                    </button>
+                </div>
+                
+                <div class="slider-indicators">
+                    <div class="slider-line"></div>
+                    <div class="slider-dot active"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                    <div class="slider-dot"></div>
+                </div>
+            </section>
+            
+            <!-- СЕКЦИЯ КАТЕГОРИЙ -->
+            <section class="categories-section">
+                <div class="section-header">
+                    <div class="section-icon"></div>
+                    <h2 class="section-title categories-title">Категории</h2>
+                </div>
+                
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Категории загружаются через JS -->
+                </div>
+            </section>
+            
+            <!-- СЕКЦИЯ ПОПУЛЯРНЫХ ТОВАРОВ -->
+            <section class="products-section">
+                <div class="section-header">
+                    <div class="section-icon"></div>
+                    <h2 class="section-title products-title">Популярные товары</h2>
+                </div>
+                
+                <div class="products-grid" id="popular-products">
+                    <!-- Товары загружаются через JS -->
+                </div>
+            </section>
+            
+            <!-- СЕКЦИЯ ДЛЯ ОПТОВИКОВ -->
+            <section class="wholesale-section" id="wholesale">
+                <div class="section-header">
+                    <div class="section-icon"></div>
+                    <h2 class="section-title wholesale-title">Оптовикам</h2>
+                </div>
+                
+                <p class="wholesale-description">
+                    Мы предлагаем выгодные условия для оптовых клиентов: индивидуальные цены, скидки от объёма и быструю отгрузку по всей России. В наличии большой ассортимент светотехники и аксессуаров для грузовиков и спецтехники. Предоставляем гарантию, работаем по договору и обеспечиваем персональное сопровождение каждого заказа.
+                </p>
+                
+                <div class="advantages-section">
+                    <h3 class="advantages-title">Преимущество</h3>
+                    
+                    <div class="advantages-grid">
+                        <!-- Преимущество 1 -->
+                        <div class="advantage-card">
+                            <div class="advantage-icon">
+                                <img src="images/advantages/discount.svg" alt="Скидки" class="advantage-custom-icon">
+                            </div>
+                            <p class="advantage-text">Скидки от 20 000 ₽</p>
+                        </div>
+                        
+                        <!-- Преимущество 2 -->
+                        <div class="advantage-card">
+                            <div class="advantage-icon">
+                                <img src="images/advantages/shipping.svg" alt="Быстрая отгрузка" class="advantage-custom-icon">
+                            </div>
+                            <p class="advantage-text">Быстрая отгрузка</p>
+                        </div>
+                        
+                        <!-- Преимущество 3 -->
+                        <div class="advantage-card">
+                            <div class="advantage-icon">
+                                <img src="images/advantages/guarantee.svg" alt="Гарантия и возврат" class="advantage-custom-icon">
+                            </div>
+                            <p class="advantage-text">Гарантия и возврат</p>
+                        </div>
+                        
+                        <!-- Преимущество 4 -->
+                        <div class="advantage-card">
+                            <div class="advantage-icon">
+                                <img src="images/advantages/support.svg" alt="24/7 поддержка" class="advantage-custom-icon">
+                            </div>
+                            <p class="advantage-text">24/7 поддержка</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-primary" onclick="showContactForm()">
+                    <span class="btn-primary-text">Оставьте заявку</span>
+                </button>
+            </section>
+            
+            <!-- СЕКЦИЯ О КОМПАНИИ -->
+            <section class="about-section" id="about">
+                <div class="about-content">
+                    <div class="section-header">
+                        <div class="section-icon"></div>
+                        <h2 class="section-title about-title">О компании</h2>
+                    </div>
+                    
+                    <p class="about-text">
+                        «АвтоСвет и Точка» — компания, специализирующаяся на продаже светотехники и автоаксессуаров для грузовиков, спецтехники и коммерческого транспорта. Мы предлагаем широкий ассортимент товаров в наличии: фонари, габариты, лампы, ковры, чехлы, ламбрекены, замки, диски и другие необходимые аксессуары. Мы ценим скорость и качество, поэтому обеспечиваем быструю отгрузку, честные цены, гарантию на товар и консультацию 24/7. Уже более 2000 клиентов по всей России выбирают нас за надёжность, удобство и внимательное отношение.
+                    </p>
+                </div>
+                
+                <div class="about-image"></div>
+            </section>
+            
+            <!-- КОНТАКТНАЯ ФОРМА -->
+            <section class="contact-form-section">
+                <div class="contact-form-content">
+                    <div class="section-header">
+                        <div class="section-icon"></div>
+                        <h2 class="contact-form-title">Есть вопросы?</h2>
+                    </div>
+                    
+                    <div class="contact-form-fields">
+                        <p class="contact-form-subtitle">Оставьте заявку — мы ответим в течение 15 минут</p>
+                        
+                        <form id="main-contact-form">
+                            <div class="form-row">
+                                <input type="text" class="form-input" name="name" placeholder="Имя" required>
+                                <input type="tel" class="form-input" name="phone" placeholder="Телефон" required>
+                            </div>
+                            
+                            <input type="text" class="form-input form-input-wide" name="message" placeholder="Комментарий">
+                            
+                            <div class="form-submit">
+                                <button type="submit" class="submit-btn">
+                                    <span class="submit-btn-text">Отправить</span>
+                                </button>
+                                <p class="privacy-text">Отправляя данные через форму, вы соглашаетесь с политикой обработки персональных данных</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- КОНТАКТЫ С КАРТОЙ -->
+<section class="contacts-section" id="contacts">
+    <div class="contacts-info">
+        <div class="section-header">
+            <div class="section-icon"></div>
+            <h2 class="section-title contacts-title">Контакты</h2>
+        </div>
+        
+        <div class="contact-details">
+            <!-- Адрес -->
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <div class="icon-wrapper icon-address"></div>
+                    <span class="icon-label">Адрес:</span>
+                </div>
+                <span class="contact-value">г. Балашиха ул. Некрасова д 13 А</span>
+            </div>
+            
+            <!-- Телефон -->
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <div class="icon-wrapper icon-phone"></div>
+                    <span class="icon-label">Телефон:</span>
+                </div>
+                <span class="contact-value">+7 (917)-591-10-18</span>
+            </div>
+            
+            <!-- Почта -->
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <div class="icon-wrapper icon-email"></div>
+                    <span class="icon-label">Почта:</span>
+                </div>
+                <span class="contact-value">sipserz33@gmail.com</span>
+            </div>
+            
+            <!-- Режим работы -->
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <div class="icon-wrapper icon-clock"></div>
+                    <span class="icon-label">Режим работы:</span>
+                </div>
+                <span class="contact-value">Пн - Пт: 9.00 - 18.00</span>
+            </div>
+        </div>
+        
+        <!-- Социальные иконки -->
+        <div class="social-icons">
+            <a href="https://wa.me/79175911018" target="_blank" class="social-icon whatsapp-icon">
+                <div class="whatsapp-bg"></div>
+                <div class="whatsapp-symbol"></div>
+            </a>
+            <a href="https://t.me/autosvet_tochka" target="_blank" class="social-icon telegram-icon">
+                <div class="telegram-bg"></div>
+                <div class="telegram-symbol"></div>
+            </a>
+        </div>
+    </div>
+    
+    <!-- КАРТА КАК ДОБРАТЬСЯ -->
+    <div class="contact-map">
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2249.980608557997!2d37.64065271587002!3d55.67023348053641!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x414ab3b3b3b3b3b3%3A0x414ab3b3b3b3b3b3!2z0YPQu9C40LLQvdC-0LLQutCw0LLRjCDQvNC-0L_RgdC-0LLRgdGC0LLQsCwgMjUsINCc0L7RgdGM0LLQvtCy0YHQutCw!5e0!3m2!1sru!2sru!4v1678888888888!5m2!1sru!2sru" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Карта как добраться до АвтоСвет и Точка">
+            </iframe>
+        </div>
+        <div class="map-info">
+            <h3 class="map-title">Как добраться</h3>
+            <ul class="map-instructions">
+                <li><i class="fas fa-subway"></i> Метро "Технопарк", 15 мин пешком</li>
+                <li><i class="fas fa-bus"></i> Автобусы: 25, 37, 42 - остановка "Улица Некрасова"</li>
+                <li><i class="fas fa-car"></i> Парковка на территории</li>
+                <li><i class="fas fa-wheelchair"></i> Доступная среда</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+    <script>
+        // Конфигурация
+        const API_BASE = '/api';
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCategories();
+            loadPopularProducts();
+            updateCartCount();
+            setupEventListeners();
+        });
+        
+        // Загрузка категорий
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_BASE}/categories.php`);
+                const data = await response.json();
+                
+                if (data.success && data.data.length > 0) {
+                    renderCategories(data.data);
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки категорий:', error);
+            }
+        }
+        
+        // Отображение категорий
+        function renderCategories(categories) {
+            const container = document.getElementById('categories-grid');
+            let html = '';
+            
+            // Берем только первые 4 категории для отображения
+            categories.slice(0, 4).forEach(category => {
+                html += `
+                    <div class="category-card" onclick="window.location.href='catalog.html?category=${category.id}'">
+                        <h3 class="category-card-title">${category.name}</h3>
+                        ${category.image_url ? 
+                            `<img src="${category.image_url}" alt="${category.name}" style="width:100%;height:100%;object-fit:cover;">` : 
+                            '<div style="width:100%;height:100%;background:linear-gradient(135deg, #F3F3FC, #DFDFF1);"></div>'
+                        }
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // Загрузка популярных товаров
+        async function loadPopularProducts() {
+            try {
+                const response = await fetch(`api/products.php?popular=1`);
+                const data = await response.json();
+                
+                if (data.success && data.data.length > 0) {
+                    renderProducts(data.data, 'popular-products');
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки товаров:', error);
+            }
+        }
+        
+        // Отображение товаров
+        function renderProducts(products, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            let html = '';
+            
+            products.forEach(product => {
+                const hasDiscount = product.old_price && product.old_price > product.price;
+                const discountPercent = hasDiscount ? 
+                    Math.round((1 - product.price / product.old_price) * 100) : 0;
+                
+                html += `
+                    <div class="product-card" data-product-id="${product.id}">
+                        <div class="product-image" onclick="window.location.href='product-detail.html?id=${product.id}'">
+                            ${hasDiscount ? `
+                                <div class="discount-badge">
+                                    <span class="discount-text">${discountPercent}%</span>
+                                </div>
+                            ` : ''}
+                            ${product.image_url ? 
+                                `<img src="${product.image_url}" alt="${product.name}" style="width:100%;height:100%;object-fit:contain;padding:20px;">` : 
+                                '<div style="width:100%;height:100%;background:#F3F3FC;"></div>'
+                            }
+                        </div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-availability">${product.quantity > 0 ? 'Есть в наличии' : 'Нет в наличии'}</div>
+                        <div class="product-price-container">
+                            <div>
+                                <span class="price-current">${formatPrice(product.price)}</span>
+                                ${hasDiscount ? `<span class="price-old">${formatPrice(product.old_price)}</span>` : ''}
+                            </div>
+                            <button class="add-to-cart-btn" data-product-id="${product.id}" ${product.quantity <= 0 ? 'disabled' : ''}>
+                                <img src="images/icons/cart.svg" alt="В корзину" class="cart-custom-icon">
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Обработчики для кнопок "В корзину"
+            container.querySelectorAll('.add-to-cart-btn:not(:disabled)').forEach(btn => {
+                btn.addEventListener('click', async function(e) {
+                    e.stopPropagation();
+                    const productId = this.dataset.productId;
+                    await addToCart(productId);
+                    
+                    // Анимация
+                    this.style.backgroundColor = '#00A81F';
+                    setTimeout(() => {
+                        this.style.backgroundColor = '';
+                    }, 300);
+                });
+            });
+        }
+        
+        // Форматирование цены
+        function formatPrice(price) {
+            return new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+        }
+        
+        // Добавление в корзину
+        async function addToCart(productId) {
+            try {
+                const response = await fetch(`${API_BASE}/cart.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        quantity: 1
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Товар добавлен в корзину', 'success');
+                    updateCartCount();
+                } else {
+                    showNotification(data.message || 'Ошибка добавления', 'error');
+                }
+            } catch (error) {
+                console.error('Ошибка добавления в корзину:', error);
+                showNotification('Ошибка сети', 'error');
+            }
+        }
+        
+        // Обновление счетчика корзины
+        async function updateCartCount() {
+            try {
+                const response = await fetch(`${API_BASE}/cart.php`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const cartCount = document.getElementById('cart-count');
+                    if (cartCount) {
+                        cartCount.textContent = data.count || 0;
+                        cartCount.style.display = data.count > 0 ? 'flex' : 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка обновления корзины:', error);
+            }
+        }
+        
+        // Показать уведомление
+        function showNotification(message, type = 'info') {
+            // Удаляем предыдущие уведомления
+            document.querySelectorAll('.notification').forEach(el => el.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#00A81F' : type === 'error' ? '#FF3B3B' : '#2457FF'};
+                color: white;
+                border-radius: 12px;
+                z-index: 10000;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                font-weight: 500;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Автоматическое скрытие
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            // Добавляем CSS анимации
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        // Настройка обработчиков
+        function setupEventListeners() {
+            // Сайдбар
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const categoryId = this.dataset.categoryId;
+                    window.location.href = `catalog.html?category=${categoryId}`;
+                });
+            });
+            
+            // Форма обратной связи
+            const contactForm = document.getElementById('main-contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const data = Object.fromEntries(formData);
+                    
+                    const submitBtn = this.querySelector('.submit-btn');
+                    const originalText = submitBtn.innerHTML;
+                    
+                    submitBtn.innerHTML = '<span>Отправка...</span>';
+                    submitBtn.disabled = true;
+                    
+                    try {
+                        // Имитация отправки
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+                        
+                        showNotification('Сообщение отправлено! Мы свяжемся с вами в ближайшее время.', 'success');
+                        this.reset();
+                    } catch (error) {
+                        showNotification('Ошибка отправки', 'error');
+                    } finally {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+            
+            // Слайдер
+            document.querySelectorAll('.slider-dot').forEach(dot => {
+                dot.addEventListener('click', function() {
+                    document.querySelectorAll('.slider-dot').forEach(d => d.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Мобильное меню
+            const menuToggle = document.querySelector('.menu-toggle');
+            if (menuToggle) {
+                menuToggle.addEventListener('click', function() {
+                    const nav = document.querySelector('.main-nav');
+                    nav.classList.toggle('active');
+                    const icon = this.querySelector('i');
+                    icon.classList.toggle('fa-bars');
+                    icon.classList.toggle('fa-times');
+                });
+            }
+        }
+        
+        // Вспомогательные функции
+        function scrollToSection(selector) {
+            const element = document.querySelector(selector);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function showContactForm() {
+            scrollToSection('.contact-form-section');
+            document.querySelector('.form-input[name="name"]')?.focus();
+        }
+    </script>
+</body>
+</html>

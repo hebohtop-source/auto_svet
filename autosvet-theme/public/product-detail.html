@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - АвтоСвет и Точка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="product-detail.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-wrapper">
+                <div class="logo-section">
+                    <a href="index.html" class="logo-link">
+                        <img src="images/logo.png" alt="Логотип АвтоСвет и Точка">
+                        АвтоСвет и Точка.
+                    </a>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="index.html#wholesale" class="nav-link">Оптовикам</a>
+                    <a href="index.html#about" class="nav-link">О компании</a>
+                    <a href="index.html#contacts" class="nav-link">Контакты</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-icon"></div>
+                    <a href="cart.html" class="cart-icon">
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs-section">
+        <div class="container">
+            <div class="breadcrumbs">
+                <a href="index.html" class="breadcrumb-link">Главная</a>
+                <span class="breadcrumb-separator"><i class="fas fa-chevron-right"></i></span>
+                <a href="catalog.html" class="breadcrumb-link">Каталог</a>
+                <span class="breadcrumb-separator"><i class="fas fa-chevron-right"></i></span>
+                <span class="breadcrumb-current" id="product-category">Товар</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Main Section -->
+    <main class="product-main-section" id="product-section">
+        <!-- Данные загружаются через JS -->
+    </main>
+
+    <!-- Specifications Section -->
+    <section class="specifications-section">
+        <div class="container">
+            <div class="specifications-container">
+                <div class="specifications-title-section">
+                    <div class="title-decoration"></div>
+                    <h2 class="specifications-title">Характеристика</h2>
+                </div>
+                
+                <div class="specifications-table" id="specifications">
+                    <!-- Характеристики загружаются через JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Viewed Products Section -->
+    <section class="viewed-products-section">
+        <div class="container">
+            <div class="viewed-container">
+                <div class="viewed-title-section">
+                    <div class="title-decoration"></div>
+                    <h2 class="viewed-title">Похожие товары</h2>
+                </div>
+                
+                <div class="viewed-products-grid" id="similar-products">
+                    <!-- Товары загружаются через JS -->
+                </div>
+                
+                <div class="pagination-dots">
+                    <div class="pagination-line"></div>
+                    <div class="pagination-dot active"></div>
+                    <div class="pagination-dot"></div>
+                    <div class="pagination-dot"></div>
+                    <div class="pagination-dot"></div>
+                    <div class="pagination-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="product-footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div class="footer-logo-section">
+                        <a href="index.html">
+                            <img src="images/logo.png" alt="Логотип АвтоСвет и Точка">
+                            АвтоСвет и Точка.
+                        </a>
+                    </div>
+                    
+                    <nav class="footer-nav">
+                        <a href="catalog.html">Каталог</a>
+                        <a href="index.html#wholesale">Оптовикам</a>
+                        <a href="index.html#about">О компании</a>
+                        <a href="index.html#contacts">Контакты</a>
+                    </nav>
+                    
+                    <div class="social-links">
+                        <a href="https://wa.me/79175911018" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://t.me/autosvet_tochka" target="_blank" class="social-icon telegram" aria-label="Telegram">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <div class="copyright">© Все права защищены</div>
+                    <a href="#" class="policy-link">Политика в отношении обработки персональных данных</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = '/api';
+        let currentProduct = null;
+        
+        document.addEventListener('DOMContentLoaded', async function() {
+            await loadProduct();
+            loadSimilarProducts();
+            updateCartCount();
+        });
+        
+        // Загрузка данных товара
+        async function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            if (!productId) {
+                window.location.href = 'catalog.html';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/products.php`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const product = data.data.find(p => p.id == productId);
+                    if (product) {
+                        currentProduct = product;
+                        renderProduct(product);
+                        loadCategoryName(product.category_id);
+                    } else {
+                        showError('Товар не найден');
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки товара:', error);
+                showError('Ошибка загрузки товара');
+            }
+        }
+        
+        // Отображение товара
+        function renderProduct(product) {
+            const section = document.getElementById('product-section');
+            const hasDiscount = product.old_price && product.old_price > product.price;
+            const discountPercent = hasDiscount ? 
+                Math.round((1 - product.price / product.old_price) * 100) : 0;
+            
+            section.innerHTML = `
+                <div class="container">
+                    <div class="product-content-wrapper">
+                        <!-- Product Gallery -->
+                        <div class="product-gallery">
+                            <div class="thumbnail-images">
+                                <div class="thumbnail active">
+                                    ${product.image_url ? 
+                                        `<img src="${product.image_url}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;">` :
+                                        '<div class="thumbnail-placeholder"></div>'
+                                    }
+                                </div>
+                            </div>
+                            <div class="main-product-image">
+                                ${product.image_url ? 
+                                    `<img src="${product.image_url}" alt="${product.name}" style="width:100%;height:100%;object-fit:contain;">` :
+                                    '<div class="image-placeholder">${product.name.substring(0, 20)}</div>'
+                                }
+                            </div>
+                        </div>
+                        
+                        <!-- Product Info -->
+                        <div class="product-info">
+                            <div class="product-title-section">
+                                <div class="title-decoration"></div>
+                                <h1 class="product-title">${product.name}</h1>
+                            </div>
+                            
+                            <div class="product-description">
+                                <p>${product.description || 'Описание товара'}</p>
+                                
+                                <div class="product-features">
+                                    <p><strong>Особенности:</strong></p>
+                                    <ul>
+                                        <li>Высокое качество материалов</li>
+                                        <li>Долгий срок службы</li>
+                                        <li>Простота установки</li>
+                                        <li>Совместимость с большинством моделей</li>
+                                        <li>Гарантия производителя</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="product-price-section">
+                                <div class="price-info">
+                                    <div class="product-price">${formatPrice(product.price)}</div>
+                                    ${hasDiscount ? `
+                                        <div style="text-decoration: line-through; color: #9F9F9F; font-size: 20px;">
+                                            ${formatPrice(product.old_price)}
+                                        </div>
+                                    ` : ''}
+                                    <div class="product-availability">${product.quantity > 0 ? 'Есть в наличии' : 'Нет в наличии'}</div>
+                                </div>
+                                
+                                <div class="product-actions">
+                                    <button class="order-btn" onclick="showOrderModal()">Заказать</button>
+                                    <button class="cart-btn" onclick="addToCart(${product.id})" ${product.quantity <= 0 ? 'disabled' : ''}>
+                                        В корзину
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Обновляем характеристики
+            updateSpecifications(product);
+            
+            // Добавляем обработчики для галереи
+            setupGallery();
+        }
+        
+        // Загрузка названия категории
+        async function loadCategoryName(categoryId) {
+            try {
+                const response = await fetch(`${API_BASE}/categories.php`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const category = data.data.find(c => c.id == categoryId);
+                    if (category) {
+                        document.getElementById('product-category').textContent = category.name;
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки категории:', error);
+            }
+        }
+        
+        // Обновление характеристик
+        function updateSpecifications(product) {
+            const container = document.getElementById('specifications');
+            
+            const specs = [
+                { label: 'Название', value: product.name },
+                { label: 'Категория', value: 'Загружается...' },
+                { label: 'Цена', value: formatPrice(product.price) },
+                { label: 'Наличие', value: product.quantity > 0 ? `${product.quantity} шт` : 'Нет в наличии' },
+                { label: 'Артикул', value: product.id || '—' },
+                { label: 'Производитель', value: product.manufacturer || '—' },
+                { label: 'Страна', value: product.country || 'Россия' },
+                { label: 'Гарантия', value: product.warranty || '12 месяцев' }
+            ];
+            
+            let html = '';
+            specs.forEach(spec => {
+                html += `
+                    <div class="spec-row">
+                        <div class="spec-label">${spec.label}</div>
+                        <div class="spec-value">${spec.value}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Обновляем категорию после загрузки
+            loadCategoryName(product.category_id).then(() => {
+                const categoryRow = container.querySelector('.spec-row:nth-child(2) .spec-value');
+                if (categoryRow) {
+                    // Найдем категорию в другом запросе или используем сохраненные данные
+                }
+            });
+        }
+        
+        // Загрузка похожих товаров
+        async function loadSimilarProducts() {
+            try {
+                const response = await fetch(`${API_BASE}/products.php?limit=4`);
+                const data = await response.json();
+                
+                if (data.success && data.data.length > 0) {
+                    renderSimilarProducts(data.data);
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки похожих товаров:', error);
+            }
+        }
+        
+        // Отображение похожих товаров
+        function renderSimilarProducts(products) {
+            const container = document.getElementById('similar-products');
+            let html = '';
+            
+            products.forEach(product => {
+                const hasDiscount = product.old_price && product.old_price > product.price;
+                const discountPercent = hasDiscount ? 
+                    Math.round((1 - product.price / product.old_price) * 100) : 0;
+                
+                html += `
+                    <div class="product-card" data-product-id="${product.id}">
+                        <div class="product-card-image">
+                            ${product.image_url ? 
+                                `<img src="${product.image_url}" alt="${product.name}" style="width:100%;height:100%;object-fit:contain;">` :
+                                '<div class="image-placeholder-card">${product.name.substring(0, 20)}</div>'
+                            }
+                            <button class="wishlist-btn">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            ${hasDiscount ? `<span class="discount-badge">-${discountPercent}%</span>` : ''}
+                        </div>
+                        <div class="product-card-content">
+                            <h3 class="card-title">${product.name}</h3>
+                            <div class="card-availability">${product.quantity > 0 ? 'Есть в наличии' : 'Нет в наличии'}</div>
+                            <div class="card-price-section">
+                                <div class="price-container">
+                                    <span class="current-price">${formatPrice(product.price)}</span>
+                                    ${hasDiscount ? `<span class="old-price">${formatPrice(product.old_price)}</span>` : ''}
+                                </div>
+                                <button class="add-to-cart-btn" onclick="addToCart(${product.id})" ${product.quantity <= 0 ? 'disabled' : ''}>
+                                    <div class="cart-icon-btn"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Добавляем обработчики
+            container.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.add-to-cart-btn') && !e.target.closest('.wishlist-btn')) {
+                        const productId = this.dataset.productId;
+                        window.location.href = `product-detail.html?id=${productId}`;
+                    }
+                });
+            });
+            
+            container.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        showNotification('Добавлено в избранное', 'success');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        showNotification('Удалено из избранного', 'info');
+                    }
+                });
+            });
+        }
+        
+        // Настройка галереи
+        function setupGallery() {
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const mainImage = document.querySelector('.main-product-image img, .main-product-image .image-placeholder');
+            
+            thumbnails.forEach(thumb => {
+                thumb.addEventListener('click', function() {
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (mainImage) {
+                        const img = this.querySelector('img');
+                        if (img) {
+                            if (mainImage.tagName === 'IMG') {
+                                mainImage.src = img.src;
+                            }
+                        }
+                    }
+                });
+            });
+        }
+        
+        // Добавление в корзину
+        async function addToCart(productId) {
+            try {
+                const response = await fetch(`${API_BASE}/cart.php`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        quantity: 1
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Товар добавлен в корзину', 'success');
+                    updateCartCount();
+                } else {
+                    showNotification(data.message || 'Ошибка добавления', 'error');
+                }
+            } catch (error) {
+                console.error('Ошибка добавления в корзину:', error);
+                showNotification('Ошибка сети', 'error');
+            }
+        }
+        
+        // Обновление счетчика корзины
+        async function updateCartCount() {
+            try {
+                const response = await fetch(`${API_BASE}/cart.php`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const cartCount = document.getElementById('cart-count');
+                    if (cartCount) {
+                        cartCount.textContent = data.count || 0;
+                        cartCount.style.display = data.count > 0 ? 'flex' : 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка обновления корзины:', error);
+            }
+        }
+        
+        // Форматирование цены
+        function formatPrice(price) {
+            return new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+        }
+        
+        // Модальное окно заказа
+        function showOrderModal() {
+            const modalHTML = `
+                <div class="modal-overlay" id="order-modal" style="
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: rgba(0,0,0,0.5);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    padding: 20px;
+                ">
+                    <div class="modal-content" style="
+                        background: white;
+                        border-radius: 20px;
+                        padding: 30px;
+                        max-width: 500px;
+                        width: 100%;
+                        max-height: 90vh;
+                        overflow-y: auto;
+                    ">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h2 style="margin: 0; color: #222;">Быстрый заказ</h2>
+                            <button onclick="closeModal()" style="
+                                background: none;
+                                border: none;
+                                font-size: 24px;
+                                cursor: pointer;
+                                color: #666;
+                            ">×</button>
+                        </div>
+                        
+                        <form id="quick-order-form">
+                            <input type="hidden" name="product_id" value="${currentProduct?.id}">
+                            <input type="hidden" name="product_name" value="${currentProduct?.name}">
+                            <input type="hidden" name="product_price" value="${currentProduct?.price}">
+                            
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 8px; color: #666;">Ваше имя *</label>
+                                <input type="text" name="name" required style="
+                                    width: 100%;
+                                    padding: 12px;
+                                    border: 1px solid #E2E2E2;
+                                    border-radius: 8px;
+                                    font-size: 16px;
+                                ">
+                            </div>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <label style="display: block; margin-bottom: 8px; color: #666;">Телефон *</label>
+                                <input type="tel" name="phone" required style="
+                                    width: 100%;
+                                    padding: 12px;
+                                    border: 1px solid #E2E2E2;
+                                    border-radius: 8px;
+                                    font-size: 16px;
+                                ">
+                            </div>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; color: #666;">Комментарий</label>
+                                <textarea name="comment" style="
+                                    width: 100%;
+                                    padding: 12px;
+                                    border: 1px solid #E2E2E2;
+                                    border-radius: 8px;
+                                    font-size: 16px;
+                                    min-height: 100px;
+                                    resize: vertical;
+                                "></textarea>
+                            </div>
+                            
+                            <button type="submit" style="
+                                width: 100%;
+                                padding: 15px;
+                                background: #2457FF;
+                                color: white;
+                                border: none;
+                                border-radius: 12px;
+                                font-size: 16px;
+                                font-weight: 500;
+                                cursor: pointer;
+                                transition: background 0.3s;
+                            ">Отправить заявку</button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+            
+            const form = document.getElementById('quick-order-form');
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                
+                submitBtn.textContent = 'Отправка...';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Имитация отправки
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    
+                    showNotification('Заявка отправлена! Мы свяжемся с вами в ближайшее время.', 'success');
+                    closeModal();
+                } catch (error) {
+                    showNotification('Ошибка отправки', 'error');
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+        
+        // Закрытие модального окна
+        function closeModal() {
+            const modal = document.getElementById('order-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        // Показать уведомление
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                background: ${type === 'success' ? '#00A81F' : type === 'error' ? '#FF3B3B' : '#2457FF'};
+                color: white;
+                border-radius: 12px;
+                z-index: 10000;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                font-weight: 500;
+                animation: slideInRight 0.3s ease;
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Показать ошибку
+        function showError(message) {
+            const section = document.getElementById('product-section');
+            section.innerHTML = `
+                <div class="container" style="text-align: center; padding: 60px 20px;">
+                    <h2 style="color: #666; margin-bottom: 20px;">${message}</h2>
+                    <a href="catalog.html" style="
+                        display: inline-block;
+                        padding: 12px 30px;
+                        background: #2457FF;
+                        color: white;
+                        text-decoration: none;
+                        border-radius: 8px;
+                        font-weight: 500;
+                    ">Вернуться в каталог</a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Светотехника",
+    "slug": "svetotehnika",
+    "image_url": "https://source.unsplash.com/random/300x300/?car-lights"
+  },
+  {
+    "id": 2,
+    "name": "Аксессуары для салона",
+    "slug": "aksessuary",
+    "image_url": "https://source.unsplash.com/random/300x300/?car-interior"
+  },
+  {
+    "id": 3,
+    "name": "Колёсная группа",
+    "slug": "kolesa",
+    "image_url": "https://source.unsplash.com/random/300x300/?car-wheels"
+  },
+  {
+    "id": 4,
+    "name": "Безопасность и защита",
+    "slug": "bezopasnost",
+    "image_url": "https://source.unsplash.com/random/300x300/?car-security"
+  },
+  {
+    "id": 5,
+    "name": "Ароматизаторы в салон",
+    "slug": "aromatizatory",
+    "image_url": "https://source.unsplash.com/random/300x300/?car-freshener"
+  }
+]

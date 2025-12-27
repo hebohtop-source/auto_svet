@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестирование API - АвтоСвет и Точка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            background: #f5f5f5;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #2457FF;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .api-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #2457FF;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+        
+        .method.get { background: #61affe; color: white; }
+        .method.post { background: #49cc90; color: white; }
+        .method.put { background: #fca130; color: white; }
+        .method.delete { background: #f93e3e; color: white; }
+        
+        .url {
+            font-family: 'Courier New', monospace;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+        
+        .test-button {
+            background: #2457FF;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: background 0.3s;
+        }
+        
+        .test-button:hover {
+            background: #1a46e0;
+        }
+        
+        .response {
+            margin-top: 16px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .response.show {
+            display: block;
+        }
+        
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .status.success { background: #c6f6d5; color: #22543d; }
+        .status.error { background: #fed7d7; color: #742a2a; }
+        
+        .loading {
+            display: none;
+            margin-left: 10px;
+        }
+        
+        .loading.show {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ Тестирование API - АвтоСвет и Точка</h1>
+        
+        <div class="grid">
+            <!-- Проверка сервера -->
+            <div class="api-section">
+                <h2>Проверка сервера</h2>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/api/health</strong>
+                    <div class="url">http://localhost:5000/api/health</div>
+                    <p>Проверка работоспособности сервера</p>
+                    <button class="test-button" onclick="testEndpoint('health')">Тестировать</button>
+                    <div class="response" id="health-response"></div>
+                </div>
+            </div>
+            
+            <!-- Категории -->
+            <div class="api-section">
+                <h2>Категории</h2>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/api/categories</strong>
+                    <div class="url">http://localhost:5000/api/categories</div>
+                    <p>Получить все категории</p>
+                    <button class="test-button" onclick="testEndpoint('categories')">Тестировать</button>
+                    <div class="response" id="categories-response"></div>
+                </div>
+            </div>
+            
+            <!-- Товары -->
+            <div class="api-section">
+                <h2>Товары</h2>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/api/products</strong>
+                    <div class="url">http://localhost:5000/api/products?page=1&limit=5</div>
+                    <p>Получить товары с пагинацией</p>
+                    <button class="test-button" onclick="testEndpoint('products')">Тестировать</button>
+                    <div class="response" id="products-response"></div>
+                </div>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/api/products/popular</strong>
+                    <div class="url">http://localhost:5000/api/products/popular?limit=3</div>
+                    <p>Популярные товары</p>
+                    <button class="test-button" onclick="testEndpoint('popular')">Тестировать</button>
+                    <div class="response" id="popular-response"></div>
+                </div>
+                
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/api/products/1</strong>
+                    <div class="url">http://localhost:5000/api/products/1</div>
+                    <p>Получить товар по ID</p>
+                    <button class="test-button" onclick="testEndpoint('product-by-id')">Тестировать</button>
+                    <div class="response" id="product-by-id-response"></div>
+                </div>
+            </div>
+            
+            <!-- Поиск -->
+            <div class="api-section">
+                <h2>Поиск</h2>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <strong>/api/products/search</strong>
+                    <div class="url">http://localhost:5000/api/products/search?q=ароматизатор</div>
+                    <p>Поиск товаров</p>
+                    <button class="test-button" onclick="testEndpoint('search')">Тестировать</button>
+                    <div class="response" id="search-response"></div>
+                </div>
+            </div>
+            
+            <!-- Заказы -->
+            <div class="api-section">
+                <h2>Заказы</h2>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <strong>/api/orders</strong>
+                    <div class="url">http://localhost:5000/api/orders</div>
+                    <p>Создание заказа (тестовые данные)</p>
+                    <button class="test-button" onclick="testCreateOrder()">Тестировать</button>
+                    <div class="response" id="create-order-response"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        
+        async function testEndpoint(endpoint) {
+            const responseDiv = document.getElementById(`${endpoint}-response`);
+            responseDiv.innerHTML = '<div class="loading show">⏳</div>';
+            
+            try {
+                let url = `${API_BASE}/`;
+                let options = {};
+                
+                switch(endpoint) {
+                    case 'health':
+                        url = `${API_BASE}/health`;
+                        break;
+                    case 'categories':
+                        url = `${API_BASE}/categories`;
+                        break;
+                    case 'products':
+                        url = `${API_BASE}/products?page=1&limit=5`;
+                        break;
+                    case 'popular':
+                        url = `${API_BASE}/products/popular?limit=3`;
+                        break;
+                    case 'product-by-id':
+                        url = `${API_BASE}/products/3`; // ID ароматизатора
+                        break;
+                    case 'search':
+                        url = `${API_BASE}/products/search?q=ароматизатор`;
+                        break;
+                }
+                
+                const response = await fetch(url, options);
+                const data = await response.json();
+                
+                const statusClass = data.success ? 'success' : 'error';
+                
+                responseDiv.innerHTML = `
+                    <div>
+                        <span class="status ${statusClass}">${response.status}</span>
+                        <strong>${data.success ? 'Успех' : 'Ошибка'}</strong>
+                        <p>${data.message || ''}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                `;
+                
+                responseDiv.classList.add('show');
+                
+            } catch (error) {
+                responseDiv.innerHTML = `
+                    <div>
+                        <span class="status error">Ошибка</span>
+                        <strong>Не удалось выполнить запрос</strong>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                responseDiv.classList.add('show');
+            }
+        }
+        
+        async function testCreateOrder() {
+            const responseDiv = document.getElementById('create-order-response');
+            responseDiv.innerHTML = '<div class="loading show">⏳</div>';
+            
+            try {
+                const orderData = {
+                    customer_name: 'Иван Тестов',
+                    customer_email: 'test@example.com',
+                    customer_phone: '+79991234567',
+                    customer_address: 'г. Москва, ул. Тестовая, д. 1',
+                    payment_method: 'cash',
+                    items: [
+                        {
+                            product_id: 3, // Ароматизатор
+                            quantity: 2
+                        },
+                        {
+                            product_id: 1, // Фары
+                            quantity: 1
+                        }
+                    ]
+                };
+                
+                const response = await fetch(`${API_BASE}/orders`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(orderData)
+                });
+                
+                const data = await response.json();
+                const statusClass = data.success ? 'success' : 'error';
+                
+                responseDiv.innerHTML = `
+                    <div>
+                        <span class="status ${statusClass}">${response.status}</span>
+                        <strong>${data.success ? 'Заказ создан' : 'Ошибка'}</strong>
+                        <p>${data.message || ''}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    </div>
+                `;
+                
+                responseDiv.classList.add('show');
+                
+            } catch (error) {
+                responseDiv.innerHTML = `
+                    <div>
+                        <span class="status error">Ошибка</span>
+                        <strong>Не удалось создать заказ</strong>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                responseDiv.classList.add('show');
+            }
+        }
+        
+        // Автоматическая проверка сервера при загрузке
+        window.addEventListener('load', () => {
+            testEndpoint('health');
+        });
+    </script>
+</body>
+</html>
